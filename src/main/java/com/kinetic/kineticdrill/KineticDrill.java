@@ -4,6 +4,7 @@ import com.kinetic.kineticdrill.event.BhopPhysicsHandler;
 import com.kinetic.kineticdrill.event.DrillMiningHandler;
 import com.kinetic.kineticdrill.network.SyncStaminaPayload;
 import com.kinetic.kineticdrill.registry.ModItems;
+import com.kinetic.kineticdrill.registry.ModMenus;
 import com.kinetic.kineticdrill.stamina.StaminaData;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -19,6 +20,7 @@ public class KineticDrill {
         ModItems.ITEMS.register(modEventBus);
         ModItems.BLOCKS.register(modEventBus);
         ModItems.CREATIVE_TABS.register(modEventBus);
+        ModMenus.MENUS.register(modEventBus);
         StaminaData.ATTACHMENTS.register(modEventBus);
 
         modEventBus.addListener(this::registerPayloads);
