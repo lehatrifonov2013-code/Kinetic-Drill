@@ -2,8 +2,8 @@ package com.kinetic.kineticdrill.enchantment;
 
 import com.kinetic.kineticdrill.KineticDrill;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -28,7 +28,7 @@ public class ModEnchantmentHelper {
     public static final ResourceKey<Enchantment> SEISMIC_STRIKE = key("seismic_strike");
 
     private static ResourceKey<Enchantment> key(String name) {
-        return ResourceKey.create(Registries.ENCHANTMENT, ResourceLocation.fromNamespaceAndPath(KineticDrill.MODID, name));
+        return ResourceKey.create(Registries.ENCHANTMENT, Identifier.fromNamespaceAndPath(KineticDrill.MODID, name));
     }
 
     public static int getLevel(ItemStack stack, LivingEntity entity, ResourceKey<Enchantment> enchantment) {
