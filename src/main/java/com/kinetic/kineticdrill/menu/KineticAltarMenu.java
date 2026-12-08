@@ -10,6 +10,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -20,7 +21,9 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.equipment.Equippable;
 
@@ -163,7 +166,7 @@ public class KineticAltarMenu extends AbstractContainerMenu {
                     ModEnchantmentHelper.ENDURANCE, ModEnchantmentHelper.SECOND_WIND));
         } else if (slot == EquipmentSlot.CHEST || slot == EquipmentSlot.HEAD) {
             list.addAll(List.of(ModEnchantmentHelper.ENDURANCE, ModEnchantmentHelper.ADRENALINE_RUSH, ModEnchantmentHelper.SLIPSTREAM));
-        } else if (item instanceof PickaxeItem || item instanceof ShovelItem) {
+        } else if (stack.is(ItemTags.PICKAXES) || stack.is(ItemTags.SHOVELS)) {
             list.addAll(List.of(ModEnchantmentHelper.DRILL, ModEnchantmentHelper.MAGNETISM, ModEnchantmentHelper.SEISMIC_STRIKE));
         }
         return list;
