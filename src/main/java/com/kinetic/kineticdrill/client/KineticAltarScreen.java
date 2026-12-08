@@ -3,6 +3,7 @@ package com.kinetic.kineticdrill.client;
 import com.kinetic.kineticdrill.menu.KineticAltarMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -21,15 +22,12 @@ public class KineticAltarScreen extends AbstractContainerScreen<KineticAltarMenu
         int x = this.leftPos;
         int y = this.topPos;
 
-        // Фон окна в стиле интерфейса Minecraft
         gfx.fill(x, y, x + this.imageWidth, y + this.imageHeight, 0xFFC6C6C6);
         gfx.renderOutline(x, y, this.imageWidth, this.imageHeight, 0xFF373737);
 
-        // Рамки двух входных слотов (Предмет + Катализатор)
         drawSlotBox(gfx, x + 14, y + 25);
         drawSlotBox(gfx, x + 34, y + 25);
 
-        // 3 кнопки зачарований справа (как в столе зачарований)
         for (int i = 0; i < 3; i++) {
             int btnX = x + 60;
             int btnY = y + 14 + i * 19;
@@ -57,7 +55,6 @@ public class KineticAltarScreen extends AbstractContainerScreen<KineticAltarMenu
             }
         }
 
-        // Сетка слотов инвентаря игрока
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
                 drawSlotBox(gfx, x + 7 + col * 18, y + 83 + row * 18);
@@ -74,7 +71,9 @@ public class KineticAltarScreen extends AbstractContainerScreen<KineticAltarMenu
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(MouseButtonEvent event, boolean isDoubleClick) {
+        double mouseX = event.x();
+        double mouseY = event.y();
         for (int i = 0; i < 3; i++) {
             int btnX = this.leftPos + 60;
             int btnY = this.topPos + 14 + i * 19;
@@ -85,7 +84,7 @@ public class KineticAltarScreen extends AbstractContainerScreen<KineticAltarMenu
                 }
             }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, isDoubleClick);
     }
 
     @Override
