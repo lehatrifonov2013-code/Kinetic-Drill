@@ -16,7 +16,7 @@ public class StaminaData {
     public static final Supplier<AttachmentType<Float>> STAMINA = ATTACHMENTS.register(
             "stamina",
             () -> AttachmentType.builder(() -> 100.0f)
-                    .serialize(Codec.FLOAT)
+                    .serialize(Codec.FLOAT.fieldOf("stamina"))
                     .build()
     );
 
