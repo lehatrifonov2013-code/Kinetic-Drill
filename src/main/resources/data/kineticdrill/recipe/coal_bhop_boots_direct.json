@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "C C",
+    "LWL",
+    "F F"
+  ],
+  "key": {
+    "C": "minecraft:coal_block",
+    "L": "minecraft:leather",
+    "W": "minecraft:white_dye",
+    "F": "minecraft:feather"
+  },
+  "result": {
+    "id": "kineticdrill:coal_bhop_boots",
+    "count": 1
+  }
+}
