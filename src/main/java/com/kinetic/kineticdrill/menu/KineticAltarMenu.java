@@ -5,6 +5,7 @@ import com.kinetic.kineticdrill.item.BhopBootsItem;
 import com.kinetic.kineticdrill.registry.ModItems;
 import com.kinetic.kineticdrill.registry.ModMenus;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
@@ -12,6 +13,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -20,6 +22,7 @@ import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.equipment.Equippable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,7 +50,6 @@ public class KineticAltarMenu extends AbstractContainerMenu {
         super(ModMenus.KINETIC_ALTAR_MENU.get(), containerId);
         this.access = access;
 
-        // Слот 0: Предмет для зачарования (ботинки, броня, кирка, лопата)
         this.addSlot(new Slot(this.container, 0, 15, 26) {
             @Override
             public boolean mayPlace(ItemStack stack) {
@@ -55,7 +57,6 @@ public class KineticAltarMenu extends AbstractContainerMenu {
             }
         });
 
-        // Слот 1: Катализатор (Сахар, Редстоун, Огненный порошок, Кроличья лапка)
         this.addSlot(new Slot(this.container, 1, 35, 26) {
             @Override
             public boolean mayPlace(ItemStack stack) {
@@ -64,7 +65,6 @@ public class KineticAltarMenu extends AbstractContainerMenu {
             }
         });
 
-        // Инвентарь игрока
         for (int row = 0; row < 3; ++row) {
             for (int col = 0; col < 9; ++col) {
                 this.addSlot(new Slot(playerInv, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
@@ -74,7 +74,6 @@ public class KineticAltarMenu extends AbstractContainerMenu {
             this.addSlot(new Slot(playerInv, col, 8 + col * 18, 142));
         }
 
-        // Синхронизация 3 слотов зачарований с клиентом
         for (int i = 0; i < 3; i++) {
             final int idx = i;
             this.addDataSlot(new DataSlot() {
@@ -152,14 +151,17 @@ public class KineticAltarMenu extends AbstractContainerMenu {
     public static List<ResourceKey<Enchantment>> getPoolForItem(ItemStack stack) {
         List<ResourceKey<Enchantment>> list = new ArrayList<>();
         Item item = stack.getItem();
-        if (item instanceof BhopBootsItem || (item instanceof ArmorItem a && a.getType() == ArmorItem.Type.BOOTS)) {
+        Equippable eq = stack.get(DataComponents.EQUIPPABLE);
+        EquipmentSlot slot = eq != null ? eq.slot() : null;
+
+        if (item instanceof BhopBootsItem || slot == EquipmentSlot.FEET) {
             list.addAll(List.of(ModEnchantmentHelper.BUNNYHOP, ModEnchantmentHelper.SPRING_JUMP,
                     ModEnchantmentHelper.UPDRAFT, ModEnchantmentHelper.FLOW_EFFICIENCY,
                     ModEnchantmentHelper.SECOND_WIND, ModEnchantmentHelper.OVERDRIVE));
-        } else if (item instanceof ArmorItem a && a.getType() == ArmorItem.Type.LEGGINGS) {
+        } else if (slot == EquipmentSlot.LEGS) {
             list.addAll(List.of(ModEnchantmentHelper.IMPACT_DASH, ModEnchantmentHelper.WALL_SKIM,
                     ModEnchantmentHelper.ENDURANCE, ModEnchantmentHelper.SECOND_WIND));
-        } else if (item instanceof ArmorItem a && (a.getType() == ArmorItem.Type.CHESTPLATE || a.getType() == ArmorItem.Type.HELMET)) {
+        } else if (slot == EquipmentSlot.CHEST || slot == EquipmentSlot.HEAD) {
             list.addAll(List.of(ModEnchantmentHelper.ENDURANCE, ModEnchantmentHelper.ADRENALINE_RUSH, ModEnchantmentHelper.SLIPSTREAM));
         } else if (item instanceof PickaxeItem || item instanceof ShovelItem) {
             list.addAll(List.of(ModEnchantmentHelper.DRILL, ModEnchantmentHelper.MAGNETISM, ModEnchantmentHelper.SEISMIC_STRIKE));
