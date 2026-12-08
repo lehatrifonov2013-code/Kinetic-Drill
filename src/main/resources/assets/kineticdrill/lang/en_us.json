@@ -1,0 +1,13 @@
+{
+  "itemGroup.kineticdrill": "Example Mod Tab",
+  "block.kineticdrill.example_block": "Example Block",
+  "item.kineticdrill.example_item": "Example Item",
+
+  "kineticdrill.configuration.title": "Kinetic & Drill Configs",
+  "kineticdrill.configuration.section.kineticdrill.common.toml": "Kinetic & Drill Configs",
+  "kineticdrill.configuration.section.kineticdrill.common.toml.title": "Kinetic & Drill Configs",
+  "kineticdrill.configuration.items": "Item List",
+  "kineticdrill.configuration.logDirtBlock": "Log Dirt Block",
+  "kineticdrill.configuration.magicNumberIntroduction": "Magic Number Text",
+  "kineticdrill.configuration.magicNumber": "Magic Number"
+}
