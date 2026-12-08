@@ -35,7 +35,7 @@ public class ModItems {
                     1, 10.0, 0.90f, 0.05f));
 
     public static final DeferredItem<BhopBootsItem> COAL_BHOP_BOOTS = ITEMS.registerItem("coal_bhop_boots",
-            props -> new BhopBootsItem(props.humanoidArmor(ArmorMaterials.CHAIN, ArmorType.BOOTS).durability(240),
+            props -> new BhopBootsItem(props.humanoidArmor(ArmorMaterials.CHAINMAIL, ArmorType.BOOTS).durability(240),
                     2, 18.0, 0.85f, 0.15f));
 
     public static final DeferredItem<BhopBootsItem> COPPER_BHOP_BOOTS = ITEMS.registerItem("copper_bhop_boots",
